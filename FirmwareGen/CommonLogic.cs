@@ -10,6 +10,7 @@ namespace FirmwareGen
         {
             ulong DiskSize = deviceProfile.DiskTotalSize;
             uint SectorSize = deviceProfile.DiskSectorSize;
+            ulong GetPartArrayLBACount = deviceProfile.PartitionArrayLBACount;
 
             byte[] PrimaryMBR = new byte[SectorSize];
             PrimaryMBR[0x1C0] = 0x01;
@@ -27,7 +28,7 @@ namespace FirmwareGen
 
             return [
                 .. PrimaryMBR,
-                .. GPTUtils.MakeGPT(DiskSize, SectorSize, deviceProfile.PartitionLayout, deviceProfile.DiskGuid, IsBackupGPT: false, SplitInHalf: deviceProfile.SplittingStrategy == SplittingStrategy.HalfSplit, AndroidDesiredSpace: deviceProfile.SplittingStrategy == SplittingStrategy.Custom ? deviceProfile.CustomSplittingAndroidDesiredSpace : 4_294_967_296)
+                .. GPTUtils.MakeGPT(DiskSize, SectorSize, deviceProfile.PartitionLayout, deviceProfile.DiskGuid, GetPartArrayLBACount, IsBackupGPT: false)
             ];
         }
 
@@ -35,27 +36,24 @@ namespace FirmwareGen
         {
             ulong DiskSize = deviceProfile.DiskTotalSize;
             uint SectorSize = deviceProfile.DiskSectorSize;
+            ulong GetPartArrayLBACount = deviceProfile.PartitionArrayLBACount;
 
-            return GPTUtils.MakeGPT(DiskSize, SectorSize, deviceProfile.PartitionLayout, deviceProfile.DiskGuid, IsBackupGPT: true, SplitInHalf: deviceProfile.SplittingStrategy == SplittingStrategy.HalfSplit, AndroidDesiredSpace: deviceProfile.SplittingStrategy == SplittingStrategy.Custom ? deviceProfile.CustomSplittingAndroidDesiredSpace : 4_294_967_296);
+            return GPTUtils.MakeGPT(DiskSize, SectorSize, deviceProfile.PartitionLayout, deviceProfile.DiskGuid, GetPartArrayLBACount, IsBackupGPT: true);
         }
 
-        public static string GetBlankVHD(DeviceProfile deviceProfile)
+        public static string GetBlankVHD(DeviceProfile deviceProfile, string outputDir)
         {
+            string outputDirectory = Path.GetFullPath(outputDir);
+            Directory.CreateDirectory(outputDirectory);
+
+            string tmpVhdPath = Path.Combine(outputDirectory,
+                Path.ChangeExtension(deviceProfile.VHDXFilename, ".vhdx"));
+
+            if (File.Exists(tmpVhdPath))
+                File.Delete(tmpVhdPath);
+
             ulong DiskSize = deviceProfile.DiskTotalSize;
             uint SectorSize = deviceProfile.DiskSectorSize;
-
-            const string OutputDir = "Output";
-            const string TmpVHD = $@"{OutputDir}\Output.vhdx";
-
-            if (!Directory.Exists(OutputDir))
-            {
-                _ = Directory.CreateDirectory(OutputDir);
-            }
-
-            if (File.Exists(TmpVHD))
-            {
-                File.Delete(TmpVHD);
-            }
 
             Logging.Log("Generating Primary GPT");
             byte[] PrimaryGPT = GetPrimaryGPT(deviceProfile);
@@ -64,11 +62,11 @@ namespace FirmwareGen
             byte[] BackupGPT = GetBackupGPT(deviceProfile);
 
             Logging.Log("Generating Main VHD");
-            VHDUtils.CreateVHDX(TmpVHD, SectorSize, DiskSize);
+            VHDUtils.CreateVHDX(tmpVhdPath, SectorSize, DiskSize);
 
-            BlankVHDUtils.PrepareVHD(TmpVHD, PrimaryGPT, BackupGPT);
+            BlankVHDUtils.PrepareVHD(tmpVhdPath, PrimaryGPT, BackupGPT);
 
-            return TmpVHD;
+            return tmpVhdPath;
         }
     }
 }

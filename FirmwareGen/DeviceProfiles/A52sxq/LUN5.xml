@@ -1,10 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <DeviceProfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-	<PlatformIDs>
-		<string>Samsung.SM_KODIAK.Galaxy A52s 5G.a52sxq</string>
-	</PlatformIDs>
+	<VHDXFilename>LUN5</VHDXFilename>
 	<DiskTotalSize>8388608</DiskTotalSize>
 	<DiskSectorSize>4096</DiskSectorSize>
+	<!--
+	32 entries = 1,
+	64 entries = 2,
+	128 entries = 4
+	-->
+	<PartitionArrayLBACount>1</PartitionArrayLBACount>
 	<PartitionLayout>
 		<GPTPartition>
 			<TypeGUID>638FF8E2-22C9-E33B-8F5D-0E81686A68CB</TypeGUID>
@@ -18,10 +22,10 @@
 			<TypeGUID>00000000-0000-0000-0000-000000000000</TypeGUID>
 			<UID>70AA0BC8-E6DE-41EA-8C6B-85044294E9DB</UID>
 			<FirstLBA>774</FirstLBA>
-			<LastLBA>2042</LastLBA>
-			<Attributes>0</Attributes>
+			<LastLBA>2045</LastLBA>
+			<Attributes>1</Attributes>
 			<Name>last_parti</Name>
 		</GPTPartition>
 	</PartitionLayout>
-	<DiskGuid>98101B32-BBE2-4BF2-A06E-2BB33D000C20</DiskGuid>
+	<DiskGuid>8610D261-9B5A-D233-31EB-67F67E26A7BB</DiskGuid>
 </DeviceProfile>

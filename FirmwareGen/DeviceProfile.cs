@@ -5,11 +5,7 @@ namespace FirmwareGen
 {
     public class DeviceProfile
     {
-        public virtual string[] PlatformIDs
-        {
-            get; set;
-        }
-        public virtual string FFUFileName
+        public virtual string VHDXFilename
         {
             get; set;
         }
@@ -21,15 +17,11 @@ namespace FirmwareGen
         {
             get; set;
         }
+        public virtual ulong PartitionArrayLBACount
+        {
+            get; set;
+        }
         public virtual GPTPartition[] PartitionLayout
-        {
-            get; set;
-        }
-        public virtual SplittingStrategy SplittingStrategy
-        {
-            get; set;
-        }
-        public virtual ulong CustomSplittingAndroidDesiredSpace
         {
             get; set;
         }

@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <DeviceProfile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-	<PlatformIDs>
-		<string>Samsung.SM_KODIAK.Galaxy A52s 5G.a52sxq</string>
-	</PlatformIDs>
-	<FFUFileName>LA90GB_WP135GB_256GB.ffu</FFUFileName>
-	<DiskTotalSize>255345033216</DiskTotalSize>
-	<DiskSectorSize>4096</DiskSectorSize>
-	<PartitionLayout>
+  <VHDXFilename>LUN0-256GB</VHDXFilename>
+  <DiskTotalSize>255345033216</DiskTotalSize>
+  <DiskSectorSize>4096</DiskSectorSize>
+	<!--
+	32 entries = 1,
+	64 entries = 2,
+	128 entries = 4
+	-->
+  <PartitionArrayLBACount>2</PartitionArrayLBACount>
+  <PartitionLayout>
 		<GPTPartition>
 			<TypeGUID>ebbeadaf-22c9-e33b-8f5d-0e81686a68cb</TypeGUID>
 			<UID>D5D10E81-016D-4084-B7B3-0A8AF494A7F4</UID>
@@ -279,8 +282,6 @@
 			<Attributes>0</Attributes>
 			<Name>userdata</Name>
 		</GPTPartition>
-	</PartitionLayout>
-	<SplittingStrategy>Custom</SplittingStrategy>
-	<CustomSplittingAndroidDesiredSpace>96636764160</CustomSplittingAndroidDesiredSpace>
-	<DiskGuid>efa6243a-085f-e745-f2ce-54d39ef34351</DiskGuid>
+  </PartitionLayout>
+  <DiskGuid>efa6243a-085f-e745-f2ce-54d39ef34351</DiskGuid>
 </DeviceProfile>

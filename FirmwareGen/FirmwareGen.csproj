@@ -10,77 +10,27 @@
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 	</PropertyGroup>
 	<ItemGroup>
-	</ItemGroup>
-	<ItemGroup>
-	  <Content Include="DeviceProfiles\A52sxqLA190GB_WP35GB_256GB.xml">
+	  <Content Include="DeviceProfiles\A52sxq\LUN0-256GB.xml">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA170GB_WP55GB_256GB.xml">
+	  <Content Include="DeviceProfiles\A52sxq\LUN0-128GB.xml">
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA150GB_WP75GB_256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  <Content Include="DeviceProfiles\A52sxq\LUN1.xml">
+		<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA130GB_WP95GB_256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA110GB_WP115GB_256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA90GB_WP135GB_256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA70GB_WP155GB_256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA50GB_WP175GB_256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA30GB_WP195GB_256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA10GB_WP215GB_256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqHalfSplit256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA10GB_WP96GB_128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA20GB_WP86GB_128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA30GB_WP76GB_128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA40GB_WP66GB_128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA50GB_WP56GB_128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA60GB_WP46GB_128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA70GB_WP36GB_128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqLA80GB_WP26GB_128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqHalfSplit128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqStock256GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqStock128GB.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="DeviceProfiles\A52sxqMaximizedForWindows.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </Content>
+		<Content Include="DeviceProfiles\A52sxq\LUN2.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="DeviceProfiles\A52sxq\LUN3.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="DeviceProfiles\A52sxq\LUN4.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="DeviceProfiles\A52sxq\LUN5.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="CommandLineParser" Version="2.9.1" />
